@@ -1,0 +1,71 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 20px;
+    background-color: #f4f4f9;
+}
+
+h1 {
+    color: #333;
+}
+
+p {
+    margin-bottom: 20px;
+    color: #666;
+}
+
+#game-container {
+    width: 700px;
+    height: 450px;
+    border: 3px dashed #a0c4ff; /* Area where the pieces are placed */
+    position: relative;
+    background-color: #e6f7ff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.piece {
+    background-color: white;
+    /* border: 1px solid #aaa; */ /* Removed border */
+    position: absolute;
+    cursor: grab;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+
+    transition: transform 0.2s ease;
+
+    width: 200px;
+    height: 150px;
+
+    transform-origin: center center;
+}
+
+/* --- Shape Definitions using clip-path and Initial Positioning --- */
+
+/* Piece 1: Triangle (Top-Left) */
+#piece1 {
+    top: 30px; left: 50px;
+    width: 150px; height: 150px;
+    clip-path: polygon(70% 0, 100% 35%, 100% 0);
+}
+
+/* Piece 2: Trapezoid (Top-Center) */
+#piece2 {
+    top: 50px; left: 250px;
+    width: 250px; height: 100px;
+    clip-path: polygon(68% 0, 78% 11%, 31% 88%, 0 57%, 0 0);
+}
+
+/* Piece 3: Irregular Quad/Trapezoid (Bottom-Center) */
+#piece3 {
+    top: 250px; left: 180px;
+    width: 250px; height: 180px;
+    clip-path: polygon(77% 10%, 100% 38%, 100% 100%, 41% 100%, 31% 89%);
+}
+
+/* Piece 4: Triangle (Right) */
+#piece4 {
+    top: 80px; left: 550px;
+    width: 150px; height: 150px;
+    clip-path: polygon(0 59%, 0% 100%, 42% 100%);
+}
